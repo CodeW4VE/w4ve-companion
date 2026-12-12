@@ -65,6 +65,12 @@ public final class W4veCompanion implements ModInitializer {
     private static final List<String> W4VE_PERMISSION = List.of("list", "set", "remove");
     private static final List<String> LEVELS = List.of("guest", "user", "helper", "admin", "owner");
 
+    /** PrimeBackup 1.13: the usual ones first. Who may run which stays with its permissions. */
+    private static final List<String> PB_FIRST = List.of(
+            "make", "back", "list", "show", "confirm", "abort", "delete", "delete_range", "rename", "diff",
+            "tag", "export", "import", "crontab", "database", "prune", "help");
+    private static final List<String> DIG_ALL_FIRST = List.of("status", "reseed");
+
     private static final List<String> STATS_FIRST = List.of("query", "rank", "scoreboard", "list", "save", "del", "add_player");
     private static final List<String> STAT_CLASSES = List.of(
             "used", "mined", "broken", "crafted", "picked_up", "dropped", "killed", "killed_by", "custom");
@@ -155,6 +161,8 @@ public final class W4veCompanion implements ModInitializer {
         Collection<String> options = switch (prefix) {
             case "!!stats" -> stats(done, c.getSource());
             case "!!w4ve" -> w4ve(done, c.getSource());
+            case "!!pb" -> done.length == 0 ? PB_FIRST : List.of();
+            case "!!dig-all" -> done.length == 0 ? DIG_ALL_FIRST : List.of();
             default -> List.of();
         };
         for (String o : options) {

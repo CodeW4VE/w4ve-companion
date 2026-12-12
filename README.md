@@ -32,7 +32,8 @@ get Tab completion and no `!!` spam in chat.
 ```
 
 Each entry is a lower case slash command and the `!!command` it stands for. Restart the server to
-apply. `/w4ve` and `/stats` come with Tab completion for their usual arguments.
+apply. `/w4ve`, `/stats`, `/pb` (PrimeBackup) and `/dig-all` come with Tab completion for their usual
+arguments. Any other `!!command` works too, just without suggestions.
 
 ## Install
 
