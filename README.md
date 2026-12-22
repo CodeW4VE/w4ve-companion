@@ -1,54 +1,56 @@
 # W4VE Companion
 
-Slash commands for chat commands. `/stats rank used water_bucket` does exactly what typing
-`!!stats rank used water_bucket` in chat does, without the chat. Works with **MCDR** and with the
-**W4VE** guardian. Server-side only: players install nothing.
+[![Release](https://img.shields.io/github/v/release/CodeW4VE/w4ve-companion?label=release)](https://github.com/CodeW4VE/w4ve-companion/releases)
+![Minecraft](https://img.shields.io/badge/minecraft-1.21%20or%20newer-62B47A)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-## Why
+Slash commands for MCDReforged and [W4VE](https://github.com/CodeW4VE/w4ve) plugins. `/stats rank used water_bucket` does what typing `!!stats rank used water_bucket` in chat does, with Tab completion and without the message in chat.
 
-MCDR and W4VE read chat commands from the server log. A slash command never reaches the log as
-chat, so this mod writes that line for the player. For the plugins nothing changes, and players
-get Tab completion and no `!!` spam in chat.
+![Tab completion for /stats in the chat box](docs/img/companion.jpg)
 
-## Safe by design
+Server-side only. Players install nothing.
 
-- It only ever writes the name of the player who typed the command.
-- `/execute as <someone> run stats` and command blocks are refused, so nobody can speak in someone
-  else's name to a plugin that checks permissions by name.
-- Who may do what stays with MCDR or W4VE. A command name that already exists (vanilla or another
-  mod) is left alone.
+## Installation
 
-## Configure
-
-`config/w4ve-companion.json`, written on first start:
-
-```json
-{
-  "commands": {
-    "w4ve": "!!w4ve",
-    "stats": "!!stats"
-  }
-}
-```
-
-Each entry is a lower case slash command and the `!!command` it stands for. Restart the server to
-apply. `/w4ve`, `/stats`, `/pb` (PrimeBackup) and `/dig-all` come with Tab completion for their usual
-arguments. Any other `!!command` works too, just without suggestions.
-
-## Install
-
-Drop the jar in `mods/` next to Fabric API, or let W4VE do it:
+Put the jar from [Releases](https://github.com/CodeW4VE/w4ve-companion/releases) in the server's `mods/`, next to [Fabric API](https://modrinth.com/mod/fabric-api). With W4VE:
 
 ```
 w4ve install w4ve-companion
 ```
 
-Minecraft 1.21 or newer, Fabric Loader 0.16+, Java 21.
+Requires Minecraft 1.21 or newer, Fabric Loader 0.16 or newer and Java 21.
 
-## Build
+## Configuration
+
+The first start writes `config/w4ve-companion.json`. Each entry is a slash command, in lower case, and the `!!command` it stands for:
+
+```json
+{
+  "commands": {
+    "stats": "!!stats",
+    "pb": "!!pb"
+  }
+}
+```
+
+Restart the server to apply changes. `/w4ve`, `/stats`, `/pb` and `/dig-all` complete their usual arguments. Any other command works without suggestions.
+
+## How it works
+
+MCDReforged and W4VE read chat commands from the server log, and a slash command never reaches the log as chat. The mod writes that line on behalf of the player, so plugins need no changes.
+
+- It only writes the name of the player who typed the command. `/execute as` and command blocks are refused.
+- Permissions are still decided by MCDReforged or W4VE.
+- A command name that already exists in the server is left alone.
+
+## Building
 
 ```
-./gradlew build      # build/libs/w4ve-companion-<version>+<minecraft>.jar
+./gradlew build
 ```
 
-MIT licensed. Part of [CodeW4VE](https://github.com/CodeW4VE).
+The jar is written to `build/libs/`.
+
+## License
+
+[MIT](LICENSE)
